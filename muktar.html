@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muktar Muhamed Ali | Group 89 Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5d4037;
+            --badge-bg: #efebe9;
+            --dark: #121212;
+            --text-main: #333333;
+            --text-light: #666666;
+            --bg-soft: #f4f6f8;
+            --footer-bg: #111111;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-soft);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- TOP NAVIGATION BAR --- */
+        header {
+            background: var(--dark);
+            color: #ffffff;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 900;
+            font-family: 'Fira Code', monospace;
+            color: #80deea;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #80deea;
+        }
+
+        .dropdown { position: relative; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: #ffffff;
+            min-width: 240px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            overflow: hidden;
+            z-index: 1;
+            margin-top: 8px;
+        }
+        .dropdown-content a {
+            color: var(--text-main);
+            padding: 10px 16px;
+            display: block;
+            border-bottom: 1px solid #eee;
+            font-size: 0.85rem;
+        }
+        .dropdown-content a:hover {
+            background-color: var(--badge-bg);
+            color: var(--primary);
+        }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 60px;
+            background: white;
+            padding: 50px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .profile-wrapper {
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid var(--primary);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+            display: block;
+            background-color: #e9ecef;
+        }
+
+        .dept-pill {
+            display: inline-block;
+            margin-top: 14px;
+            background: var(--badge-bg);
+            color: var(--primary);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin: 0 0 10px 0;
+            color: var(--dark);
+            letter-spacing: -1px;
+        }
+
+        .typewriter {
+            font-family: 'Fira Code', monospace;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+            display: block;
+            min-height: 1.6em;
+        }
+
+        .hero-text p {
+            font-size: 1.02rem;
+            color: var(--text-light);
+            margin-bottom: 0;
+            line-height: 1.8;
+        }
+
+        /* --- TIMELINE --- */
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            margin-bottom: 35px;
+            margin-top: 20px;
+            border-left: 6px solid var(--primary);
+            padding-left: 20px;
+            color: var(--dark);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 28px;
+        }
+
+        .week-marker {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 55px;
+        }
+
+        .week-circle {
+            width: 48px;
+            height: 48px;
+            background: var(--dark);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            z-index: 2;
+        }
+
+        .week-line {
+            width: 2px;
+            background: #e0e0e0;
+            flex-grow: 1;
+            margin-top: 10px;
+        }
+
+        .log-card {
+            background: white;
+            border-radius: 16px;
+            padding: 0;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid #eee;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .log-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.07);
+        }
+
+        .card-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title h3 { margin: 4px 0 0 0; font-size: 1.15rem; color: var(--dark); }
+        .card-title span { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .tech-badge {
+            background: var(--badge-bg);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .card-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background: #fafafa;
+        }
+
+        .body-content { padding: 25px; }
+
+        .log-text { color: #444; margin: 0; font-size: 0.98rem; }
+
+        .toggle-btn { font-size: 1.2rem; color: #bbb; transition: 0.3s; }
+        .log-card.active .toggle-btn { transform: rotate(180deg); color: var(--primary); }
+
+        /* FOOTER */
+        .project-footer {
+            background-color: var(--footer-bg);
+            color: white;
+            padding: 50px;
+            border-radius: 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+            margin-top: 70px;
+        }
+        .project-footer h4 { color: #80deea; text-transform: uppercase; font-size: 0.8rem; margin-bottom: 18px; letter-spacing: 1px; }
+        .team-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .team-list li a { font-size: 0.85rem; color: #ccc; text-decoration: none; display: block; border-bottom: 1px solid #333; padding-bottom: 5px; transition: color 0.2s; }
+        .team-list li a:hover { color: #80deea; }
+        .team-list span { display: block; font-size: 0.7rem; color: #777; }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            .hero { flex-direction: column; text-align: center; padding: 35px 25px; gap: 25px; }
+            .profile-img { width: 160px; height: 160px; margin: 0 auto; }
+            .hero-text h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<header>
+    <a href="index.html" class="logo">GROUP 89 // IETP 4115</a>
+    <nav>
+        <a href="index.html">← Home</a>
+        <div class="dropdown">
+            <a href="#">Switch Member ▾</a>
+            <div class="dropdown-content">
+                <a href="abenezer.html">Abenezer Tsegaye (Electrical)</a>
+                <a href="azaria.html">Azaria Asrat (Electromechanical)</a>
+                <a href="bezawit.html">Bezawit Berhanu (Environmental)</a>
+                <a href="portfoliobirhane.html">Birhanemeskel Geze (Chemical)</a>
+                <a href="dessie.html">Dessie Mengahun (Software)</a>
+                <a href="muktar.html">Muktar Muhamed (Civil)</a>
+                <a href="natnael.html">Natnael Endashaw (Electrical)</a>
+                <a href="tsion.html">Tsion Tariku (Architecture)</a>
+                <a href="yibeltal.html">Yibeltal Marie (Software)</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="container">
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <div class="profile-wrapper">
+            <img src="muktar.jpg" alt="Muktar Muhamed Ali" class="profile-img" onerror="this.src='https://ui-avatars.com/api/?name=Muktar+Muhamed+Ali&background=00838f&color=fff&size=250'">
+            <span class="dept-pill">Civil Engineering</span>
+        </div>
+        
+        <div class="hero-text">
+            <h1>Muktar Muhamed Ali</h1>
+            <span class="typewriter" id="typewriter-text"></span>
+            <p>I am a Civil Engineering student at AASTU interested in structural durability, thermal insulation envelopes, and cost-effective construction materials. On this project, I designed the load-bearing outer frame and multi-layer thermal insulation walls to minimize heat gain and maintain independent microclimates inside each chamber.</p>
+        </div>
+    </div>
+
+    <!-- WEEKLY REFLECTIONS -->
+    <h2 class="section-title">Project Log (12 Weeks)</h2>
+
+    <!-- WEEK 01 -->
+    <div class="timeline-item">
+        <div class="week-marker"><div class="week-circle">01</div><div class="week-line"></div></div>
+        <div class="log-card" onclick="toggleLog(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Initiation</span>
+                    <h3>Problem Identification & Advisor Consultation</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Literature Review</span>
+                        <span class="tech-badge">Needs Assessment</span>
+                    </div>
+                </div>
+                <div class="toggle-btn">▼</div>
+            </div>
+            <div class="card-body">
+                <div class="body-content">
+                    <p class="log-text">During Week 1, we met with our advisor, Mr. Demisu Taye, to analyze post-harvest loss challenges in Ethiopia. We evaluated existing cold-chain gaps and defined the core requirements for a low-cost, off-grid-capable storage prototype.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WEEK 02 -->
+    <div class="timeline-item">
+        <div class="week-marker"><div class="week-circle">02</div><div class="week-line"></div></div>
+        <div class="log-card" onclick="toggleLog(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Concept Lock</span>
+                    <h3>Defining the Three-Chamber Mechatronic System</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">System Architecture</span>
+                        <span class="tech-badge">Setpoints</span>
+                    </div>
+                </div>
+                <div class="toggle-btn">▼</div>
+            </div>
+            <div class="card-body">
+                <div class="body-content">
+                    <p class="log-text">In Week 2, our team officially finalized our project concept: a Three-Chamber Mechatronic Storage System capable of maintaining independent microclimates for leafy greens (10°C), tomatoes/peppers (13°C), and injera (18°C).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WEEK 03 -->
+    <div class="timeline-item">
+        <div class="week-marker"><div class="week-circle">03</div><div class="week-line"></div></div>
+        <div class="log-card" onclick="toggleLog(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Methodology</span>
+                    <h3>Scientific & Engineering Justification</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Technical Specs</span>
+                        <span class="tech-badge">Team Alignment</span>
+                    </div>
+                </div>
+                <div class="toggle-btn">▼</div>
+            </div>
+            <div class="card-body">
+                <div class="body-content">
+                    <p class="log-text">We refined our technical proposal to validate the use of reversible Peltier thermoelectric modules paired with closed-loop humidity control, aligning each engineering discipline's responsibilities.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WEEK 04 -->
+    <div class="timeline-item">
+        <div class="week-marker"><div class="week-circle">04</div><div class="week-line"></div></div>
+        <div class="log-card" onclick="toggleLog(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Design Specs</span>
+                    <h3>Component Sizing & Chamber Calculations</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Thermal Load</span>
+                        <span class="tech-badge">CAD & Circuitry</span>
+                    </div>
+                </div>
+                <div class="toggle-btn">▼</div>
+            </div>
+            <div class="card-body">
+                <div class="body-content">
+                    <p class="log-text">We calculated heat transfer loads, insulation thickness requirements, power budgets, and chamber dimensions to ensure each compartment could hold its target temperature and relative humidity.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WEEK 05 -->
+    <div class="timeline-item">
+        <div class="week-marker"><div class="week-circle">05</div><div class="week-line"></div></div>
+        <div class="log-card" onclick="toggleLog(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Proposal</span>
+                    <h3>Drafting Core Engineering Chapters</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Documentation</span>
+                        <span class="tech-badge">System Integration</span>
+                    </div>
+                </div>
+                <div class="toggle-btn">▼</div>
+            </div>
+            <div class="card-body">
+                <div class="body-content">
+                    <p class="log-text">Each member contributed discipline-specific methodologies—covering psychrometrics, structural framing, circuit schematics, and ESP32 dashboard wireframes—into a unified project proposal.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WEEK 06 -->
+    <div class="timeline-item">
+        <div class="week-marker"><div class="week-circle">06</div><div class="week-line"></div></div>
+        <div class="log-card" onclick="toggleLog(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Sourcing</span>
+                    <h3>Component Selection & Market Survey</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Hardware Research</span>
+                        <span class="tech-badge">Cost Optimization</span>
+                    </div>
+                </div>
+                <div class="toggle-btn">▼</div>
+            </div>
+            <div class="card-body">
+                <div class="body-content">
+                    <p class="log-text">We surveyed local markets in Addis Ababa for TEC1-12706 Peltier modules, DHT22/BME280 sensors, ESP32 microcontrollers, heat sinks, and insulation boards to keep the prototype affordable.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WEEK 07 -->
+    <div class="timeline-item">
+        <div class="week-marker"><div class="week-circle">07</div><div class="week-line"></div></div>
+        <div class="log-card" onclick="toggleLog(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Review</span>
+                    <h3>Advisor Feedback & Design Refinement</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Advisor Review</span>
+                        <span class="tech-badge">Optimization</span>
+                    </div>
+                </div>
+                <div class="toggle-btn">▼</div>
+            </div>
+            <div class="card-body">
+                <div class="body-content">
+                    <p class="log-text">Following a comprehensive review session with Mr. Demisu Taye, we improved airflow baffling inside the chambers and added reversible polarity switching so Chamber C can warm injera on cold nights.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WEEK 08 -->
+    <div class="timeline-item">
+        <div class="week-marker"><div class="week-circle">08</div><div class="week-line"></div></div>
+        <div class="log-card" onclick="toggleLog(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Procurement</span>
+                    <h3>Bill of Materials & Component Acquisition</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Procurement</span>
+                        <span class="tech-badge">Testing</span>
+                    </div>
+                </div>
+                <div class="toggle-btn">▼</div>
+            </div>
+            <div class="card-body">
+                <div class="body-content">
+                    <p class="log-text">We finalized our Bill of Materials (BOM), acquired our electronic, structural, and thermal components, and bench-tested individual sensors and Peltier modules.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WEEK 09 -->
+    <div class="timeline-item">
+        <div class="week-marker"><div class="week-circle">09</div><div class="week-line"></div></div>
+        <div class="log-card" onclick="toggleLog(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Fabrication</span>
+                    <h3>Enclosure Construction & Insulation Assembly</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Fabrication</span>
+                        <span class="tech-badge">Assembly</span>
+                    </div>
+                </div>
+                <div class="toggle-btn">▼</div>
+            </div>
+            <div class="card-body">
+                <div class="body-content">
+                    <p class="log-text">We constructed the three-chamber insulated cabinet, mounted the heat sinks and circulation fans, and sealed compartment dividers to prevent thermal cross-talk.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WEEK 10 -->
+    <div class="timeline-item">
+        <div class="week-marker"><div class="week-circle">10</div><div class="week-line"></div></div>
+        <div class="log-card" onclick="toggleLog(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Integration</span>
+                    <h3>Wiring, Firmware & Local WiFi Dashboard</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">ESP32</span>
+                        <span class="tech-badge">Troubleshooting</span>
+                    </div>
+                </div>
+                <div class="toggle-btn">▼</div>
+            </div>
+            <div class="card-body">
+                <div class="body-content">
+                    <p class="log-text">We integrated the sensor network and Peltier driver circuits with the ESP32 controller, deploying the local WiFi phone dashboard and troubleshooting power draw under full load.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WEEK 11 -->
+    <div class="timeline-item">
+        <div class="week-marker"><div class="week-circle">11</div><div class="week-line"></div></div>
+        <div class="log-card" onclick="toggleLog(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Testing</span>
+                    <h3>Experimental Calibration & Produce Trials</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Validation</span>
+                        <span class="tech-badge">Data Logging</span>
+                    </div>
+                </div>
+                <div class="toggle-btn">▼</div>
+            </div>
+            <div class="card-body">
+                <div class="body-content">
+                    <p class="log-text">We ran multi-day experimental trials with leafy greens, tomatoes, and injera, logging temperature stability, relative humidity retention, and shelf-life extension compared to ambient storage.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WEEK 12 -->
+    <div class="timeline-item">
+        <div class="week-marker"><div class="week-circle">12</div><div class="week-line"></div></div>
+        <div class="log-card" onclick="toggleLog(this)">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Conclusion</span>
+                    <h3>Final Documentation & Project Defense</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Final Report</span>
+                        <span class="tech-badge">Defense</span>
+                    </div>
+                </div>
+                <div class="toggle-btn">▼</div>
+            </div>
+            <div class="card-body">
+                <div class="body-content">
+                    <p class="log-text">In the final week, we compiled our experimental findings, finalized individual and group portfolios, and presented our working prototype for the IETP 4115 defense.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="project-footer">
+        <div class="footer-col">
+            <h4>Institution</h4>
+            <h2 style="margin:0; font-size:1.8rem; margin-bottom:10px;">AASTU</h2>
+            <p style="color:#ccc; font-size:0.9rem;">Integrated Engineering Team Project (IETP 4115)</p>
+            <p style="color:#ccc; font-size:0.9rem;"><strong>Advisor:</strong> Mr. Demisu Taye</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Engineering Team</h4>
+            <ul class="team-list">
+                <li><a href="abenezer.html">Abenezer Tsegaye <span>Electrical & Computer</span></a></li>
+                <li><a href="azaria.html">Azaria Asrat <span>Electromechanical</span></a></li>
+                <li><a href="bezawit.html">Bezawit Berhanu <span>Environmental</span></a></li>
+                <li><a href="portfoliobirhane.html">Birhanemeskel Geze <span>Chemical</span></a></li>
+                <li><a href="dessie.html">Dessie Mengahun <span>Software</span></a></li>
+                <li><a href="muktar.html">Muktar Muhamed <span>Civil</span></a></li>
+                <li><a href="natnael.html">Natnael Endashaw <span>Electrical & Computer</span></a></li>
+                <li><a href="tsion.html">Tsion Tariku <span>Architecture</span></a></li>
+                <li><a href="yibeltal.html">Yibeltal Marie <span>Software</span></a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Muktar's Role</h4>
+            <p style="color:#ccc; font-size:0.9rem;">Civil Engineering Lead responsible for structural frame stability, thermal insulation envelope design, and construction material optimization.</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const textElement = document.getElementById("typewriter-text");
+        const texts = ["Civil Engineer", "Structural Load & Frame", "Thermal Insulation Design", "Material Selection"];
+        let count = 0;
+        let index = 0;
+        let currentText = "";
+        let letter = "";
+
+        if (textElement) {
+            function type() {
+                if (count === texts.length) { count = 0; }
+                currentText = texts[count];
+                letter = currentText.slice(0, ++index);
+                
+                textElement.textContent = "> " + letter + "|";
+
+                if (letter.length === currentText.length) {
+                    count++;
+                    index = 0;
+                    setTimeout(type, 2000);
+                } else {
+                    setTimeout(type, 90);
+                }
+            }
+            type();
+        }
+    });
+
+    function toggleLog(card) {
+        const body = card.querySelector('.card-body');
+        const isActive = card.classList.contains('active');
+
+        document.querySelectorAll('.log-card').forEach(c => {
+            c.classList.remove('active');
+            c.querySelector('.card-body').style.maxHeight = null;
+        });
+
+        if (!isActive) {
+            card.classList.add('active');
+            body.style.maxHeight = body.scrollHeight + "px";
+        }
+    }
+</script>
+
+</body>
+</html>
